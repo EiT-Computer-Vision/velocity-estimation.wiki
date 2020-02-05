@@ -12,19 +12,19 @@ Its API would be on the form of `getPixelDisplacement(frame1, frame2)`, where fr
 
 It should be possible to track several points in the frame, in order to calculate average the average velocity over several points. This should reduce the significance of errors. Its output should therefore be _n_-dimensional arrays, where _n_ is the number of points that are tracked in the frame. 
 
-Each element in the arrays will be a 2-dimensional vector on the form '(x-coordinate, y-coordinate)'. This signifies the position of the pixel in the image.  
+Each element in the arrays will be a 2-dimensional vector on the form `(x-coordinate, y-coordinate)`. This signifies the position of the pixel in the image.  
 
 ## Conversion unit:
 **Main purpose:** convert the pixel displacement to a displacement in a unit of measurement, e.g. meters
 
-Its API would be on the form `getDisplacement(init_pos, new_pos)` where 'init_pos' and 'new_pos' are the _n_-dimensional arrays that are passed from the displacement unit. 
+Its API would be on the form `getDisplacement(init_pos, new_pos)` where `init_pos` and `new_pos` are the _n_-dimensional arrays that are passed from the displacement unit. 
 
 It will use some crazy stuff called a disparity map or somesuch and do some crazy ass calculations and math and stuff. Idk ask Kjetil. The point is that it should output a single _n_-dimensional vector where each element is the displacement in meters of each point.
 
 ## Velocity unit:
 **Main purpose:** calculate the velocity, and pass it to the display unit
 
-Its API should be on the form `getVelocity(displacement)`, where 'displacement' is the _n_-dimensional vector of displacements calculated by the conversion unit. It can use the fact that the video is recorded in 10 FPS, which means that the time between each frame is 0.1 seconds. From this, a velocity can be calculated.
+Its API should be on the form `getVelocity(displacement)`, where `displacement` is the _n_-dimensional vector of displacements calculated by the conversion unit. It can use the fact that the video is recorded in 10 FPS, which means that the time between each frame is 0.1 seconds. From this, a velocity can be calculated.
 
 Because the input vector can have displacements for _n_ points, the velocity should calculate the average of all the estimated velocities to find a global estimate, which is passed as a single float to the display unit.
 
