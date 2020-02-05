@@ -24,11 +24,13 @@ It will use some crazy stuff called a disparity map or somesuch and do some craz
 ## Velocity unit:
 **Main purpose:** calculate the velocity, and pass it to the display unit
 
-Its API should be on the form 'getVelocity(displacement)', where 'displacement' is the _n_-dimensional vector of displacements calculated by the conversion unit. It can use the fact that the video is recorded in 10 FPS, which means that the time between each frame is 0.1 seconds. From this, a velocity can be calculated.
+Its API should be on the form `getVelocity(displacement)`, where 'displacement' is the _n_-dimensional vector of displacements calculated by the conversion unit. It can use the fact that the video is recorded in 10 FPS, which means that the time between each frame is 0.1 seconds. From this, a velocity can be calculated.
 
-Because the input vector can have displacements for _n_ points, the velocity should calculate the average of all the estimated velocities to find a global estimate.
+Because the input vector can have displacements for _n_ points, the velocity should calculate the average of all the estimated velocities to find a global estimate, which is passed as a single float to the display unit.
 
 ## Display unit:
 **Main purpose:** display the calculated velocity in a clean and understandable manner
 
-This is open for interpretation. One suggestion could be displaying the 2 images in sequence with the estimated velocity on the screen. This should then allow for the whole video to be played and the velocity continually updating. Could also add global statistics, like average velocity, errors etc.
+Its API would be on the form `displayVelocity(velocity)`.
+
+Clean and understandable is open for interpretation. One suggestion could be displaying the 2 images in sequence with the estimated velocity on the screen. This should then allow for the whole video to be played and the velocity continually updating. Could also add global statistics, like average velocity, errors etc.
