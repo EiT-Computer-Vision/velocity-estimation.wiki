@@ -1,5 +1,6 @@
 This is a document describing the structure of the project. It contains descriptions of the different modules, their purpose and their APIs. It also contains images showing the structure graphically.
 
+The figure below shows the main cycle pipeline, which cycles through all the frames in the video. 
  # Overview
 ![Project Overview](https://i.imgur.com/efX3TGE.png)
 
