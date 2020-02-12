@@ -1,36 +1,62 @@
-This is a document describing the structure of the project. It contains descriptions of the different modules, their purpose and their APIs. It also contains images showing the structure graphically.
+This is a document describing the structure of the project. It contains descriptions of the different modules, their purpose and their APIs. It also contains images showing the structure graphically. 
 
-The figure below shows the main cycle pipeline, which cycles through all the frames in the video. 
- # Overview
-![Project Overview](https://i.imgur.com/efX3TGE.png)
+The program is structured into specialized modules. This may be a bit overkill just for velocity estimation, but it will allow for easier generalization and extension of the project scope later (e.g. implementing some other measurement in addition to velocity), as well as a more clean environment for working in parallell (with everything in a single Python file git commits could be more messy).
+
+The figure below shows the program cycle for a velocity estimation use case. It is a single cycle generating one velocity estimate from two sequential frames. For an entire video, the cycle will run until all sequential frames have been processed.
+  
+ # Program cycle - velocity estimation use case
+![Program cycle](https://i.imgur.com/lOE3B3X.jpg)
 
 # Details
-## Displacement unit
-**Main purpose:** get the (pixel) displacement of a point from one frame to the next
+## image_functions module
+### Main purpose 
+Retrieve raw data from the frames. In the case of velocity estimation we need a function to get the displacement of pixels.
 
-Its API would be on the form of `getPixelDisplacement(frame1, frame2)`, where frame1 and frame2 are sequential frames from the video. It can use OpenCV's implementation of Optical Flow to select good points to track, and retrieve their estimated new position in the next frame. 
+### API
+`get_pixel_displacement(img1, img2)` - Gets the displacement of points in the image between two consecutive frames.
 
-It should be possible to track several points in the frame, in order to calculate average the average velocity over several points. This should reduce the significance of errors. Its output should therefore be _n_-dimensional arrays, where _n_ is the number of points that are tracked in the frame. 
+**Parameters**
+* `img1`, `img2`: consecutive grayscale frames from video sequence
 
-Each element in the arrays will be a 2-dimensional vector on the form `(x-coordinate, y-coordinate)`. This signifies the position of the pixel in the image.  
+**Returns**
+* `init_pos`, `new_pos`: N x 2 Numpy arrays. Initial and new positions of _N_ tracked points
 
-## Conversion unit:
-**Main purpose:** convert the pixel displacement to a displacement in a unit of measurement, e.g. meters
+## data_processing module
+### Main purpose 
+Process the raw data retrieved from the frames. In the case of velocity estimation this means calculating a velocity estimate from the displacement of points.
 
-Its API would be on the form `getDisplacement(init_pos, new_pos)` where `init_pos` and `new_pos` are the _n_-dimensional arrays that are passed from the displacement unit. 
+### API
+`get_velocity(img1, img2)` - Returns a velocity estimate for the frames.
 
-It will use some crazy stuff called a disparity map or somesuch and do some crazy ass calculations and math and stuff. Idk ask Kjetil. The point is that it should output a single _n_-dimensional vector where each element is the displacement in meters of each point.
+**Parameters**
+* `img1`, `img2`: consecutive grayscale frames from video sequence
 
-## Velocity unit:
-**Main purpose:** calculate the velocity, and pass it to the display unit
+**Returns**
+* `velocity_estimate` : float 
 
-Its API should be on the form `getVelocity(displacement)`, where `displacement` is the _n_-dimensional vector of displacements calculated by the conversion unit. It can use the fact that the video is recorded in 10 FPS, which means that the time between each frame is 0.1 seconds. From this, a velocity can be calculated.
+## display module:
+### Main purpose 
+Display any relevant data, minimum the velocity estimate.
 
-Because the input vector can have displacements for _n_ points, the velocity should calculate the average of all the estimated velocities to find a global estimate, which is passed as a single float to the display unit.
+### API
+`display_velocity(img1, img2)` - Outputs the velocity estimate for the frames.
 
-## Display unit:
-**Main purpose:** display the calculated velocity in a clean and understandable manner
+**Parameters**
+* `img1`, `img2`: consecutive grayscale frames from video sequence
 
-Its API would be on the form `displayVelocity(velocity)`.
+**Returns**
+* `void`
 
-Clean and understandable is open for interpretation. One suggestion could be displaying the 2 images in sequence with the estimated velocity on the screen. This should then allow for the whole video to be played and the velocity continually updating. Could also add global statistics, like average velocity, errors etc.
+
+## velocity_estimation (main) module
+### Main purpose 
+Program entry point. If project scope is extended, `velocity_estimation()` could be just one of many functions the program can perform.
+
+### API
+`run()` - Loops through the frames of a video sequence, initiating the cycle.
+
+**Parameters**
+* none
+
+**Returns**
+* void
