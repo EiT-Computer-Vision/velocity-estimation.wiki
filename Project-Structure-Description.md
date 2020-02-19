@@ -16,7 +16,7 @@ Retrieve raw data from the frames. In the case of velocity estimation we need a 
 `get_pixel_displacement(img1, img2)` - Gets the displacement of points in the image between two consecutive frames.
 
 **Parameters**
-* `img1`, `img2`: consecutive grayscale frames from video sequence
+* `img1`, `img2`: two consecutive grayscale frames
 
 **Returns**
 * `init_pos`, `new_pos`: N x 2 Numpy arrays. Initial and new positions of _N_ tracked points
@@ -26,13 +26,14 @@ Retrieve raw data from the frames. In the case of velocity estimation we need a 
 Process the raw data retrieved from the frames. In the case of velocity estimation this means calculating a velocity estimate from the displacement of points.
 
 ### API
-`get_velocity(img1, img2)` - Returns a velocity estimate for the frames.
+`get_velocity(img1, img2)` - Returns a velocity estimate and error for the frames.
 
 **Parameters**
-* `img1`, `img2`: consecutive grayscale frames from video sequence
+* `img1`, `img2`: consecutive grayscale frames from video sequence. Each frame is represented by a list on the format [image grayscale, image metadata]. The metadata is a list of numbers as defined in the `dataformat.txt` file in the `oxts` folder. 
 
 **Returns**
 * `velocity_estimate` : float 
+* `error` : float
 
 ## display module:
 ### Main purpose 
@@ -42,7 +43,7 @@ Display any relevant data, minimum the velocity estimate.
 `display_velocity(img1, img2)` - Outputs the velocity estimate for the frames.
 
 **Parameters**
-* `img1`, `img2`: consecutive grayscale frames from video sequence
+* `img1`, `img2`: consecutive grayscale frames from video sequence. Each frame is represented by a list on the format [image grayscale, image metadata]. The metadata is a list of numbers as defined in the `dataformat.txt` file in the `oxts` folder. 
 
 **Returns**
 * `void`
