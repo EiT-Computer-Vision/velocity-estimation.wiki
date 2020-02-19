@@ -19,7 +19,7 @@ Retrieve raw data from the frames. In the case of velocity estimation we need a 
 * `img1`, `img2`: two consecutive grayscale frames
 
 **Returns**
-* `init_pos`, `new_pos`: N x 2 Numpy arrays. Initial and new positions of _N_ tracked points
+* `init_pos`, `new_pos`: N x 2 Numpy arrays. Initial and new positions of _N_ tracked points. Each position is defined by a tuple (pixel_pos1, pixel_pos2)
 
 ## data_processing module
 ### Main purpose 
