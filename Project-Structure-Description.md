@@ -29,7 +29,7 @@ Process the raw data retrieved from the frames. In the case of velocity estimati
 `get_velocity(img1, img2)` - Returns a velocity estimate and error for the frames.
 
 **Parameters**
-* `img1`, `img2`: consecutive grayscale frames from video sequence. Each frame is represented by a list on the format [image grayscale, image metadata]. The metadata is a list of numbers as defined in the `dataformat.txt` file in the `oxts` folder. 
+* `img1`, `img2`: consecutive grayscale frames from video sequence. Each frame is represented by a list on the format `[image grayscale, image metadata]`. The metadata is a list of numbers as defined in the `dataformat.txt` file in the `oxts` folder. 
 
 **Returns**
 * `velocity_estimate` : float 
